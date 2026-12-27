@@ -26,7 +26,7 @@
 | [玩法系统与机制清单](docs/GAMEPLAY_SYSTEMS.md) | 棋盘、消除、特殊棋子、道具、障碍、目标 |
 | [技术架构与模块设计](docs/TECHNICAL_ARCHITECTURE.md) | Godot 架构、规则层、演示和关卡管理 |
 | [AI、求解与关卡生成](docs/AI_SOLVER_GENERATION.md) | 自动模拟、求解、难度评估、生成与 AI 协作 |
-| [开源项目与资料参考](docs/OPEN_SOURCE_RESEARCH.md) | Godot 候选仓库及算法参考、复用审查 |
+| [开源项目与资料参考](docs/OPEN_SOURCE_RESEARCH.md) | Godot 候选仓库及算法参考、复用审查 |\n| [开源调查结果](docs/RESEARCH_RESULTS.md) | 本轮调查结论、许可证判断、推荐技术组合 |
 | [实时演示与自动玩家](docs/DEMO_AND_AUTOPLAYER.md) | 实时游戏演示、自动玩家、关卡跳转与控制 |
 | [实施路线与待办](docs/ROADMAP.md) | 分阶段实施路线、优先级与下一步建议 |
 
