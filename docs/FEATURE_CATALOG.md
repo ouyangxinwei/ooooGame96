@@ -87,7 +87,7 @@
 首批 10 项规则已形成设计首版，详见 [首批核心机制规格](MECHANICS_V1_SPEC.md)。这些条目状态更新为 SPECIFIED，仅代表规则已写明；没有任何一项因此变成 IMPLEMENTED 或 VERIFIED。核心 Action、匹配、效果队列和结算顺序以 [核心规则规格](CORE_RULES_SPEC.md) 为准。
 
 
-## 7. 当前规格文档
+## 8. 当前规格文档
 
 - [核心规则规格](CORE_RULES_SPEC.md)：统一棋盘、Action、匹配、效果队列和结算流程。
 - [首批机制规格](MECHANICS_V1_SPEC.md)：10 项首批机制的规则首版。
