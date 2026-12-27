@@ -30,6 +30,8 @@
 | [开源调查结果](docs/RESEARCH_RESULTS.md) | 本轮调查结论、许可证判断、推荐技术组合 |
 | [实时演示与自动玩家](docs/DEMO_AND_AUTOPLAYER.md) | 实时游戏演示、自动玩家、关卡跳转与控制 |
 | [实施路线与待办](docs/ROADMAP.md) | 分阶段实施路线、优先级与下一步建议 |
+| [玩法机制目录](docs/FEATURE_CATALOG.md) | 机制候选、来源许可、实现状态和验证证据 |
+| [Trispark 隔离评估计划](docs/TRISPARK_EVALUATION.md) | 插件隔离实验、测试矩阵和采用决策标准 |
 
 ## 核心设计原则
 1. **Godot 优先：** 正式项目使用 Godot；其他引擎仓库仅可作为算法或架构阅读材料，不作为项目运行依赖。
