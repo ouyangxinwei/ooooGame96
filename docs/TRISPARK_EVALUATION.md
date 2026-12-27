@@ -91,3 +91,25 @@
 ## 8. 下一步
 
 在具备 Godot 环境的机器上执行隔离实验。实验完成后更新本文件和 docs/ROADMAP.md，再决定 Trispark 的采用范围；在此之前，继续保持自有 BoardModel/Action/Effect 契约可替换。
+
+
+## 9. 上游文档静态核验（2026-12-27；非运行测试）
+
+已检查上游 README、LICENSE、project.godot、CUSTOMIZATION、EVENTS_AND_REACTIONS 和 RUNTIME_INTEGRATION 文档，得到以下可用于实验设计的事实：
+
+- 上游 README 当前描述为 Godot 4.7 工具包；project.godot 的 features 标记为 4.7，版本字段为 2.1.0；README 写明 CI 目标 Godot 4.7.2。实际兼容性仍需本机导入验证。
+- LICENSE 文件为 MIT，版权行是 Copyright (c) 2024 sempitern0。集成时需保留版权和许可文本；仍须检查实际复制目录及依赖的许可。
+- README 提供的主要接口包括 start_board、get_cell、get_matches、can_swap_cells、get_valid_swap_targets、swap_pieces、shuffle、lock/unlock，以及 state_changed、swap_accepted、swap_rejected、consumed_sequence、drawed_pieces、finished_available_movements、event_emitted 等信号/事件。
+- 可通过 Match3Piece 子类的 match_with、trigger、spawn 扩展特殊棋子；Match3MovementAdapter 可扩展交换约束；Match3Animator、Match3Highlighter 和 Match3Reaction 可扩展表现与事件响应。
+- Match3BoardConfiguration.empty_cells 可标记禁用格；配置项还覆盖移动模式、补充模式、匹配形状和特殊棋子生成规则。该能力不等于已验证任意不规则棋盘都能正确工作。
+- 事件时序有重要约束：SEQUENCE_CONSUMED 发生在普通匹配棋子真正移除之前；STATE_CHANGED 发生在状态变化时，不代表动画已经结束。事件回调不应保存即将销毁的棋子引用，也不应在同步回调中重入修改棋盘状态机。
+- 固定 random_seed 只保证相同配置、棋子顺序和生成调用序列下的加权生成序列可复现；shuffle 和其他随机操作不在此保证范围内。因此不能把它直接视为完整对局的确定性随机流。
+- 上游回归测试可用 python3 scripts/ci/run_tests.py --godot <godot executable> 执行；上游文档说明该测试集覆盖移动规则、对角/重力行为、事件/Reaction API 等，但本项目尚未实际运行。
+
+### 对本项目的初步影响（静态分析推论）
+
+1. Trispark 具备基础匹配、交换、生成、动画和扩展钩子，值得继续做隔离验证。
+2. 尚未从文档确认它提供完整、不可变、可复制的 BoardSnapshot，也未确认能将逻辑模拟与渲染完全分离；这是 TSP-04 / TSP-08 的核心风险。
+3. 事件发生时点可能影响目标计数、障碍受击和模拟器同步。必须通过运行日志确认完整结算顺序，不能仅依赖信号名称推断。
+4. 固定种子不覆盖完整对局随机性；如果项目要求求解器与真实游戏逐步一致，可能需要自有随机流或自建逻辑模拟层。
+5. 现阶段结论仍为 **继续隔离实验（候选，不采用）**。上述内容仅为上游文档静态检查，不是 TSP 测试通过记录。
