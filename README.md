@@ -30,7 +30,7 @@
 | [开源调查结果](docs/RESEARCH_RESULTS.md) | 本轮调查结论、许可证判断、推荐技术组合 |
 | [实时演示与自动玩家](docs/DEMO_AND_AUTOPLAYER.md) | 实时游戏演示、自动玩家、关卡跳转与控制 |
 | [实施路线与待办](docs/ROADMAP.md) | 分阶段实施路线、优先级与下一步建议 |
-| [玩法机制目录](docs/FEATURE_CATALOG.md) | 机制候选、来源许可、实现状态和验证证据 |
+| [玩法机制目录](docs/FEATURE_CATALOG.md) | 机制候选、来源许可、实现状态和验证证据 |\n| [核心规则规格](docs/CORE_RULES_SPEC.md) | 棋盘、Action、匹配、回合结算、障碍和胜负规则 |\n| [首批机制规格](docs/MECHANICS_V1_SPEC.md) | 首批 10 项特殊棋子、组合、道具和障碍的规则 |\n| [关卡数据 Schema](docs/LEVEL_SCHEMA_DESIGN.md) | 关卡数据格式、静态校验和生命周期 |
 | [Trispark 隔离评估计划](docs/TRISPARK_EVALUATION.md) | 插件隔离实验、测试矩阵和采用决策标准 |
 
 ## 核心设计原则
